@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Cloud Summit 2026</h1>
+    <p>A 1-day immersive conference on Google Cloud Technologies.</p>
+    <a href="#schedule" class="btn">View Schedule</a>
+</section>
+
+<section class="search-section">
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search talks, speakers, or topics...">
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Keynote">Keynote</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Data">Data</option>
+            <option value="Security">Security</option>
+            <option value="App Dev">App Dev</option>
+            <option value="AI/ML">AI/ML</option>
+        </select>
+    </div>
+</section>
+
+<section id="schedule" class="schedule">
+    <h2>Schedule</h2>
+    <div class="timeline">
+        {% for talk in talks %}
+        <div class="talk-card" data-category="{{ talk.category }}" data-title="{{ talk.title }}"
+            data-speaker="{% for s in talk.speaker_details %}{{ s.first_name }} {{ s.last_name }} {% endfor %}">
+            <div class="time-column">
+                {% set times = talk.time.split(' - ') %}
+                <span class="time-start">{{ times[0] }}</span>
+                <span class="time-sep">to</span>
+                <span class="time-end">{{ times[1] }}</span>
+            </div>
+            <div class="content-column">
+                <span class="category-tag {{ talk.category | lower | replace(' ', '-') }}">{{ talk.category }}</span>
+                <h3 class="talk-title">{{ talk.title }}</h3>
+                <p class="talk-desc">{{ talk.description }}</p>
+
+                {% if talk.speaker_details %}
+                <div class="speakers">
+                    {% for speaker in talk.speaker_details %}
+                    <div class="speaker">
+                        <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+                        <span class="speaker-role">{{ speaker.role }}</span>
+                        <a href="{{ speaker.linkedin }}" target="_blank" class="linkedin-link"><i
+                                class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <p id="noResults" style="display:none; text-align:center;">No talks found matching your criteria.</p>
+</section>
+{% endblock %}
