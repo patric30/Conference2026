@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, render_template, jsonify
 from datetime import datetime
 
@@ -116,4 +118,6 @@ def api_talks():
     return jsonify(get_enriched_talks())
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5001)
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "true").lower() == "true"
+    app.run(debug=debug, port=port)
